@@ -1,1 +1,1 @@
-module.exports = require('./snippets/snippet_20261209');
+module.exports = require('./snippets/snippet_20261210');
