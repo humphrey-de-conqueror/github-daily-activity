@@ -37,10 +37,8 @@ push_with_retry() {
 # Pending commits are the leftovers of an earlier failed push — always try to deliver them.
 if [ -f "$SNIPPET_DIR/snippet_$DATE.js" ]; then
   echo "nothing to do: snippet_$DATE.js already exists"
-  if [ "$(git rev-list --count origin/master..master 2>/dev/null || echo 0)" -gt 0 ]; then
-    echo "pushing $(git rev-list --count origin/master..master) pending commit(s)"
-    push_with_retry || exit 1
-  fi
+  # origin/master may be stale after a concurrent timer run; just push, git says up-to-date.
+  push_with_retry || exit 1
   exit 0
 fi
 
